@@ -14,19 +14,39 @@
 | Настройки / флаги | Cloudflare KV (`yogamaya-kv`) |
 | Аналитика | Workers Analytics Engine (`yogamaya_events`) + D1 events table |
 
+## Компонентная библиотека
+
+Сайт использует полный пакет `stylist-svelte` через
+`portal:../.stylist/lib/stylist-svelte`. Алиас `$stylist` разрешается в его `dist`.
+Пакет включает приватные домены; исходники и сборка библиотеки находятся отдельно
+в `D:/2026/vps/stylist`, исходный checkout в Cloudflare не требуется.
+
+После доставки новой сборки выполните из `D:/2026/cloudflare`:
+
+```powershell
+yarn stylist:update yogamaya
+```
+
+Обновление зависимостей сохраняет временные файлы на D:. Сборку библиотеки
+и публикацию сайта эта команда не выполняет. При необходимости Дмитрий
+перезапускает dev-сервер.
+
 ## Быстрый старт
 
-```bash
-yarn install
-yarn dev
+Требуются Node.js 24.11+ и Yarn 4.13.0. До установки должен быть доставлен
+полный пакет `../.stylist/lib/stylist-svelte`. Команды — из каталога проекта:
+
+```powershell
+yarn install --mode=skip-build
+yarn check
 ```
 
-> **Важно:** при локальной разработке D1/KV/R2 эмулируются через `wrangler dev`.
+Дмитрий запускает `yarn yogamaya` из корня workspace или `yarn dev` из проекта.
+Локальный адрес — http://localhost:5180.
 
-```bash
-# Локальная разработка с Wrangler (Workers-совместимая среда)
-yarn wrangler pages dev --compatibility-date=2025-01-01
-```
+Конфигурация SvelteKit использует `@sveltejs/adapter-cloudflare`; параметры
+Cloudflare-окружения находятся в `wrangler.toml`. Публикация и удалённые
+миграции выполняются владельцем отдельно.
 
 ## Cloudflare Bindings
 
