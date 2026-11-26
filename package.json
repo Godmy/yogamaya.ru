@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@sveltejs/kit": "^2.70.3",
-    "stylist-svelte": "portal:../stylist-svelte",
+    "stylist-svelte": "portal:../.stylist/lib/stylist-svelte",
     "svelte": "^5.56.1"
   },
   "devDependencies": {
